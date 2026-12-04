@@ -1,5 +1,13 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.135-alpha] - 2026-12-04
+
+### 🎙️ Fix Audio Ventana/Sesión, Telemetría Real de GPU/FPS, Consola Ctrl+Shift+D y Cero Procesos Huérfanos
+- **Fix Crítico de Audio en Sesión y Ventana:** Nuevo multiplexor streaming Matroska por pipe y escritura asíncrona no bloqueante de audio PCM en 4 canales, resolviendo el bloqueo del pipe WASAPI en FFmpeg 8 y evitando pérdida de audio de juego o micrófono.
+- **Micrófono UTF-8, PTT y Reglas por Juego:** Corregido el emparejamiento de micrófonos con acentos (`Micrófono`) en WASAPI, sincronizada la hidratación de ajustes guardados y añadido soporte visual para reglas `Push-to-Talk (PTT)` en perfiles por juego.
+- **Consola Renovada de Rendimiento y Diagnóstico (`Ctrl+Shift+D`) + HUDs Reales:** Desglose real de CPU y RAM por proceso (`Zynk UI / WebView2`, `ZynkRecorder.exe`, `ZynkTV-Encoder.exe`), carga hardware de GPU 3D / Video Encode / VRAM vía Windows PDH, impacto real en FPS, vúmetros WASAPI reales (pre/post-PTT) y logs completos de FFmpeg en vivo.
+- **Apagado Limpio Garantizado:** Vinculación del motor nativo y subprocesos codificadores a un Windows Job Object (`KILL_ON_JOB_CLOSE`) junto a apagado limpio `EXIT`, eliminando procesos colgados al cerrar Zynk TV.
+
 ## [v0.1.134-alpha] - 2026-11-11
 
 ### ⚡ Fix de Ventana de Juego, Soporte 2K (1440p), Hotkey Limpio y Modo Sesión Completa
