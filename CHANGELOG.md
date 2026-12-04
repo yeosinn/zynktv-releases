@@ -1,5 +1,12 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.136-alpha] - 2026-12-04
+
+### ⏱️ Sincronización Exacta Audio/Vídeo por Reloj Real y Mejoras en Telemetría
+- **Sincronización A/V por Reloj Monotónico (`ptsMs`):** El multiplexor Matroska y `MFEncoder` ahora estampan los frames con tiempo real transcurrido desde el arranque conjunto de audio WASAPI y vídeo, eliminando el desfase progresivo (hasta 15–20 s) cuando la cadencia de captura de juegos varía (ej. FiveM a 55 FPS grabando a 30 FPS).
+- **Cadencia *Phase-Locked* y Clips RAM Exactos:** Corregido el filtro de intervalo en `onWgcGpuFrame` para mantener ~30 FPS reales sin caer a 27.4 FPS, y ajustado `RamGopRingBuffer` al FPS efectivo exacto en modo Replay Buffer.
+- **VRAM Global Real y Veredicto de Impacto en FPS:** Corregida la lectura PDH de VRAM dedicada global usando `\GPU Adapter Memory(*)\Dedicated Usage` (evitando lecturas virtuales anómalas por PID) y separado el consumo temporal de navegación en UI WebView2 del consumo real del motor de captura.
+
 ## [v0.1.135-alpha] - 2026-12-04
 
 ### 🎙️ Fix Audio Ventana/Sesión, Telemetría Real de GPU/FPS, Consola Ctrl+Shift+D y Cero Procesos Huérfanos
