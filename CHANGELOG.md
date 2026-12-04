@@ -1,5 +1,11 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.137-alpha] - 2026-12-04
+
+### 🖱️ Menú Propio de Bandeja Dark Glass (Anti-Windhawk) y Relleno CFR ante Congelaciones a 0 FPS
+- **Menú de Bandeja Personalizado Nativo (`tray_popup.rs`):** Eliminado el menú Win32 `#32768` de sistema que utilidades como Windhawk dejaban en blanco; el clic izquierdo ahora abre y enfoca Zynk TV directamente y el clic derecho muestra un menú oscuro redondeado propio con estado de grabación en vivo, acceso rápido a *Guardar Clip*, *Consola GPU/Audio*, *Carpeta de Clips* y *Cerrar Zynk TV*.
+- **Blindaje CFR ante Bajones a 0 FPS (`RecorderEngine`):** Separado el temporizador real de frames WGC respecto a frames sintetizados en VRAM (`NV12`), sosteniendo la cadencia completa objetivo durante pantallas de carga o tirones a 0 FPS y manteniendo el audio y vídeo sincronizados con `ptsMs` reales.
+
 ## [v0.1.136-alpha] - 2026-12-04
 
 ### ⏱️ Sincronización Exacta Audio/Vídeo por Reloj Real y Mejoras en Telemetría

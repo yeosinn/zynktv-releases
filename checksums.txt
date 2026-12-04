@@ -1,1 +1,1 @@
-b40ef8d4445ff1e21d47b1e74ab7dedb965ad5aa48c9287e4489f5e1c0699fef  ZynkTV-Setup-0.1.136.exe
+6582ca9fb7cac1b63c16456c91e3ed1fe4c1a41b7624fe4ba787ee34083ba8c1  ZynkTV-Setup-0.1.137.exe
