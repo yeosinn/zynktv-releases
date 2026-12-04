@@ -1,5 +1,11 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.138-alpha] - 2026-12-04
+
+### 🎬 Clips Completos sin Recorte Anticipado y Cierre Limpio de Audio del Reproductor
+- **Cierre Exacto del Clip (`RamGopRingBuffer` + `MatroskaPipeMuxer`):** Añadida ventana de asentamiento (~550 ms) para vaciar los frames en vuelo de GPU/MFEncoder y paquetes WASAPI antes de extraer el búfer RAM, reducido el pre-roll inicial a 1 frame (~16–33 ms) y multiplexados los clips RAM con timestamps reales `ptsMs` en Matroska (eliminando recortes `-t` y reescalados lineales que cortaban el final antes de pulsar la tecla).
+- **Audio Cero al Cerrar, Minimizar u Ocultar Zynk TV (`main.rs`, `WebClipModal`, `StudioTrimmer`):** Al cerrar a la bandeja (`window_close` / `CloseRequested`), minimizar o desmontar el visor/editor, se pausan y descargan todos los `<video>`/`<audio>` y `AudioContext` activos (incluyendo soporte para tecla `Esc`), evitando que el vídeo siga sonando en segundo plano sin ventana visible.
+
 ## [v0.1.137-alpha] - 2026-12-04
 
 ### 🖱️ Menú Propio de Bandeja Dark Glass (Anti-Windhawk) y Relleno CFR ante Congelaciones a 0 FPS
