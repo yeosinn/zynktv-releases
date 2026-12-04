@@ -1,5 +1,12 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.140-alpha] - 2026-12-04
+
+### 🔊 Fix Definitivo de Audio y Reproducción en el Visor y Editor
+- **Estabilidad Total en Visor de Clips (`WebClipModal` + `App.tsx`):** Eliminada la regresión donde el cleanup del modal se disparaba en cada re-render del padre (cortando, muteando y recargando el `<video>` en bucle), eliminado el salto forzado `currentTime = 0.08` al abrir, bloqueados reintentos `onError` al cerrar y evitado recargar el vídeo al editar su título.
+- **Editor `StudioTrimmer` y Galería (`ClipsVault`):** Corregida la doble aplicación de volumen al activar el refuerzo > 100% con `AudioContext`, añadido parado limpio al pulsar *Volver*, y deshabilitada la previsualización hover cuando el reproductor modal o el editor están abiertos.
+- **Servidor HTTP `206` Multimedia (`main.rs`):** Lectura completa por bucle en rangos `206 Partial Content` y respuesta `416 Range Not Satisfiable` fuera de límite para eliminar microcortes al avanzar o retroceder en el clip.
+
 ## [v0.1.139-alpha] - 2026-12-04
 
 ### ⚡ Login Discord Instantáneo (< 1s), Fast-Fail en API VPS y Mayor Fluidez en Juego
