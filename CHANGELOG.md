@@ -1,5 +1,13 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.139-alpha] - 2026-12-04
+
+### ⚡ Login Discord Instantáneo (< 1s), Fast-Fail en API VPS y Mayor Fluidez en Juego
+- **Login Instantáneo sin Bloqueos de 2 Minutos (`PrismaService` + `docker-compose.yml`):** Añadido servicio `zynktv-mongo` (Replica Set `rs0` persistente) en Docker Compose y protección `fast-fail` con timeout corto (`2–2.5 s`) y estado de conexión en `PrismaService`, `AuthService`, `UsersService` y `ClipsService` (reduciendo `/api/v1/users/rank` de `60.1 s` a `< 10 ms` aunque MongoDB esté desconectado).
+- **Redirección Directa OAuth2 a `127.0.0.1` (`main.rs`, `discord.controller.ts`, `AuthScreen`, `AuthModal`, `UserProfileView`):** Receptor TCP efímero local para completar el inicio de sesión con Discord directamente dentro de Zynk TV al instante sin avisos del navegador de protocolo externo ni lanzamiento de una segunda instancia (manteniendo `zynktv://` como respaldo).
+- **Cero Sobrecarga de Overlay WebView2 y RAM Real (`main.rs`, `recorder_bridge.rs`, `GameOverlayHUD`, `system_telemetry.rs`):** Ocultación automática de la ventana transparente `overlay` cuando no hay alertas ni Mini-HUD activo (eliminando composición DWM innecesaria sobre juegos), hibernación en pérdida de foco/visibilidad y cálculo de RAM con `private_usage` sin multiplicar DLLs compartidas de WebView2.
+- **Micro-optimizaciones C++ (`MFEncoder` + `RecorderEngine`):** Caché de 4 slots para `ID3D11VideoProcessorInputView` (eliminando la recreación COM por frame con el pool doble de WGC) y reutilización del buffer scratch H.264 bajo `m_mfEncoderMutex`.
+
 ## [v0.1.138-alpha] - 2026-12-04
 
 ### 🎬 Clips Completos sin Recorte Anticipado y Cierre Limpio de Audio del Reproductor
