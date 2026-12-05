@@ -1,5 +1,14 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.142-alpha] - 2026-12-05
+
+### 🎮 Multi-Juego en Vivo, Modo Sesión Completa y Migración Pura a Tauri v2
+- **Migración 100% Nativa a Tauri v2 (`tauriApi.ts`):** Eliminado código muerto de Electron (`electronAPI` / `electron-builder`), manteniendo una arquitectura más ligera y limpia sobre Rust + WebView2.
+- **Soporte Multi-Juego con Control de Ventana (`focus` / `first` / `lock`):** Detección simultánea de varios juegos abiertos con cambio automático por ventana activa en primer plano (*debounce* de `1,5 s` sin perder objetivo al hacer Alt-Tab), opción de bloquear el primer juego detectado o fijar manualmente la ventana desde Ajustes y el popover de grabación.
+- **Modo Sesión Completa Real (`splitSession`):** Al pulsar el atajo o botón de Clip durante una sesión continua ya no recorta a 60 s desde RAM; finaliza e indexa el `.mp4` completo acumulado hasta ese momento y arranca al instante un nuevo archivo de sesión.
+- **Cambio de Juego Atómico, Cierre Seguro Multi-GB y Auto-Recuperación:** Ampliado el tiempo de volcado de `FFmpeg` (`10 s`) y cierre del puente Rust (`11 s`), serializado el cambio de objetivo en C++ bajo `m_startRecordingMutex` para guardar la sesión saliente sin carreras, añadido relanzado automático del sidecar si se cierra inesperadamente e inferencia real del nombre del juego por archivo en grabaciones sin metadata.
+- **Corrección de Atajo `F8` y Fugas de Listeners:** Unificada la captura de teclado exclusivamente en `RegisterHotKey` de Rust evitando dobles disparos al pulsar Clip, junto con limpieza de suscripciones duplicadas en la UI y soporte de aviso `overlay:clip-too-short`.
+
 ## [v0.1.141-alpha] - 2026-12-05
 
 ### 🛡️ Eliminación de Falsos Positivos Antivirus (Win32 Nativo) y Auto-Updater Verificado
