@@ -1,5 +1,13 @@
 # Historial de Cambios (Changelog)
 
+## [v0.1.141-alpha] - 2026-12-05
+
+### 🛡️ Eliminación de Falsos Positivos Antivirus (Win32 Nativo) y Auto-Updater Verificado
+- **Auto-Updater Nativo en Rust (`main.rs`):** Reemplazado `curl.exe`, scripts temporales `.bat`, `cmd.exe` y `taskkill` por cliente HTTP nativo (`reqwest` + `rustls`), comprobación de cabecera PE/`checksums.txt` (SHA-256) y lanzamiento silencioso directo del instalador NSIS con `/S /R`.
+- **Atajo Global Nativo por Eventos (`RegisterHotKey` + `PeekMessageW`):** Eliminado el bucle de sondeo `GetAsyncKeyState` cada 25 ms que disparaba heurísticas de keylogger, conservando compatibilidad con combinaciones y teclas simples con `Shift`.
+- **Apertura de Enlaces y Protocolo `zynktv://` Sin Subprocesos Ocultos (`ShellExecuteW` + `RegCreateKeyExW`):** Sustituidos `rundll32 url.dll,FileProtocolHandler` y `reg add` al inicio por llamadas directas a la API de Windows y registro/limpieza integrados en los hooks del instalador NSIS (`nsis-hooks.nsh`).
+- **Metadatos PE Completos y Firma Authenticode Opcional (`tauri.conf.json` + `publish_release_all.mjs`):** Añadidos `publisher` y `copyright` al binario compilado y soporte automático de firma SHA-256 con `signtool.exe` cuando se definen `ZYNK_SIGN_PFX` o `ZYNK_SIGN_THUMBPRINT`.
+
 ## [v0.1.140-alpha] - 2026-12-04
 
 ### 🔊 Fix Definitivo de Audio y Reproducción en el Visor y Editor
